@@ -1,0 +1,38 @@
+# Visual companion (브레인스토밍 미리보기 작업 폴더)
+.superpowers/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.python-version
+
+# uv
+.uv/
+uv.lock
+
+# Playwright
+playwright-report/
+test-results/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets (절대 커밋 금지)
+.env
+.env.local
+*.key
+
+# 빌드 캐시
+.cache/
+build/
+
+# 이미지 다운로드 캐시 (대용량) — 필요시 docs/img는 별도 정책
+img-cache/
