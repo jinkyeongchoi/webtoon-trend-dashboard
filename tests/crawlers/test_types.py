@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from pydantic import ValidationError
@@ -8,7 +8,6 @@ from crawlers._types import (
     CrawlResult,
     MetaInfo,
     NewRelease,
-    PromotionItem,
     PromotionType,
     TopRankingItem,
 )
@@ -25,7 +24,7 @@ def test_new_release_minimal():
         genres=["romance"],
         url="https://tapas.io/series/bloom",
         thumbnail_url=_VALID_THUMB,
-        published_at=datetime(2026, 4, 29, tzinfo=timezone.utc),
+        published_at=datetime(2026, 4, 29, tzinfo=UTC),
     )
     assert item.title_en == "Bloom of Time"
     assert item.title_ko is None
@@ -40,7 +39,7 @@ def test_new_release_requires_at_least_one_title():
             genres=[],
             url=_VALID_URL,
             thumbnail_url=_VALID_THUMB,
-            published_at=datetime.now(timezone.utc),
+            published_at=datetime.now(UTC),
         )
 
 
@@ -87,7 +86,7 @@ def test_meta_info_default_success_true():
         week="2026-W18",
         platform="tapas",
         content_type=ContentType.WEBCOMIC,
-        crawled_at=datetime.now(timezone.utc),
+        crawled_at=datetime.now(UTC),
         item_counts={"new_releases": 5, "top_rankings": 10, "promotions": 2},
     )
     assert meta.success is True
@@ -95,7 +94,7 @@ def test_meta_info_default_success_true():
 
 
 def test_crawl_result_aggregates_all_sections():
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     result = CrawlResult(
         meta=MetaInfo(
             week="2026-W18",

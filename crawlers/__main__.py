@@ -41,9 +41,7 @@ def main() -> int:
     parser.add_argument("--data-dir", default="data")
     args = parser.parse_args()
 
-    return asyncio.run(
-        _run(args.platform, ContentType(args.content_type), Path(args.data_dir))
-    )
+    return asyncio.run(_run(args.platform, ContentType(args.content_type), Path(args.data_dir)))
 
 
 if __name__ == "__main__":

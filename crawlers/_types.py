@@ -3,17 +3,17 @@
 from __future__ import annotations
 
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
 
-class ContentType(str, Enum):
+class ContentType(StrEnum):
     WEBCOMIC = "webcomic"
     WEBNOVEL = "webnovel"
 
 
-class PromotionType(str, Enum):
+class PromotionType(StrEnum):
     DISCOUNT = "discount"
     FREE = "free"
     CASHBACK = "cashback"
@@ -22,7 +22,7 @@ class PromotionType(str, Enum):
     OTHER = "other"
 
 
-class PromotionScope(str, Enum):
+class PromotionScope(StrEnum):
     COMIC = "comic"
     NOVEL = "novel"
     ALL = "all"

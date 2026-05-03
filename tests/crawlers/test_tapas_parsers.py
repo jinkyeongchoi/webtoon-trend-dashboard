@@ -24,6 +24,7 @@ def _fixture(name: str) -> str:
 
 # --- new_releases ----------------------------------------------------------
 
+
 def test_parse_new_releases_filters_by_comic_category():
     items = parse_new_releases(
         _fixture("new_releases.html"),
@@ -61,6 +62,7 @@ def test_parse_new_releases_first_item_fields():
 
 
 # --- top_rankings ----------------------------------------------------------
+
 
 def test_parse_top_rankings_assigns_ranks_in_order():
     items = parse_top_rankings(
@@ -101,6 +103,7 @@ def test_parse_top_rankings_computes_prev_rank_from_url_match():
 
 
 # --- promotions ------------------------------------------------------------
+
 
 def test_classify_promo_type_keywords():
     assert classify_promo_type("$5 Cashback Campaign", "") == PromotionType.CASHBACK

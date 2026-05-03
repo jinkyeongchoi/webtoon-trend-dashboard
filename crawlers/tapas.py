@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import re
 from datetime import UTC, datetime
@@ -276,10 +277,9 @@ class TapasCrawler(BasePlatformCrawler):
         try:
             await page.goto(url, wait_until="domcontentloaded", timeout=30_000)
             if require_series_anchor:
-                try:
+                # Failure handled by parser returning [].
+                with contextlib.suppress(Exception):
                     await page.wait_for_selector('a[href^="/series/"]', timeout=20_000)
-                except Exception:  # noqa: BLE001 — failure handled by parser returning []
-                    pass
             else:
                 # Events page has no series anchors; just give the SPA a moment to hydrate.
                 await page.wait_for_timeout(2000)

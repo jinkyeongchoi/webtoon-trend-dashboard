@@ -4,16 +4,14 @@ from __future__ import annotations
 
 import asyncio
 import re
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import date, timedelta
-from typing import AsyncIterator
 
 from playwright.async_api import Browser, BrowserContext, Page, async_playwright
 
 _WEEK_RE = re.compile(r"^(\d{4})-W(\d{2})$")
-_USER_AGENT = (
-    "WebtoonTrendDashboard/1.0 (+personal-research; contact via repo issues)"
-)
+_USER_AGENT = "WebtoonTrendDashboard/1.0 (+personal-research; contact via repo issues)"
 
 
 def iso_week_label(d: date) -> str:

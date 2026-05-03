@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from abc import ABC, abstractmethod
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from playwright.async_api import BrowserContext
@@ -39,7 +39,7 @@ class BasePlatformCrawler(ABC):
     async def fetch_promotions(self) -> list[PromotionItem]: ...
 
     async def crawl(self) -> CrawlResult:
-        crawled_at = datetime.now(timezone.utc)
+        crawled_at = datetime.now(UTC)
         errors: list[str] = []
         new_releases: list[NewRelease] = []
         top_rankings: list[TopRankingItem] = []
