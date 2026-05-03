@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>웹툰·웹소설 트렌드 — {{ week }}</title>
+<link rel="stylesheet" href="static/style.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="glass">
+    <div class="h-left">
+      <div class="label">Weekly Trend Pulse</div>
+      <div class="title">웹툰·웹소설 트렌드</div>
+      <div class="sub">{{ week }} · 5개 플랫폼 (현재 데이터: tapas만 활성)</div>
+    </div>
+    <div class="h-center">
+      <div class="pill"><span class="week-label">{{ week }}</span></div>
+      <div class="seg">
+        <button class="seg-btn active" data-type-filter="all">전체</button>
+        <button class="seg-btn" data-type-filter="webcomic">🎨 웹코믹</button>
+        <button class="seg-btn" data-type-filter="webnovel">📖 웹소설</button>
+      </div>
+    </div>
+    <div class="h-right">
+      <div class="label">최근 4주 장르 변화</div>
+      <div class="label-small" style="opacity:0.4">Plan 4에서 활성화</div>
+    </div>
+  </header>
+
+  <div class="grid">
+    {% for platform_key, platform_data in platforms.items() %}
+    <div class="glass platform platform-{{ platform_key }}">
+      <div class="platform-head">
+        <span class="platform-dot"></span>
+        <span class="platform-name">{{ platform_display_names[platform_key] }}</span>
+      </div>
+
+      {% if not platform_data.available %}
+        <div class="platform-unavailable">
+          준비 중<br/><span style="font-size:10px">(Plan 3에서 추가)</span>
+        </div>
+      {% else %}
+        {# New releases — combine webcomic + webnovel #}
+        <div class="section">
+          <div class="section-title">
+            <span>📅 신작</span>
+            <span class="count">{{ platform_data.webcomic.new_releases|length + platform_data.webnovel.new_releases|length }}</span>
+          </div>
+          {% set combined_new = (platform_data.webcomic.new_releases[:2] + platform_data.webnovel.new_releases[:2])[:4] %}
+          {% for it in combined_new %}
+            {% set ctype = 'webcomic' if it in platform_data.webcomic.new_releases else 'webnovel' %}
+            <div class="item" data-type-section="{{ ctype }}">
+              <div class="item-content">
+                <div class="item-row" data-type="{{ ctype }}">
+                  <span class="type-icon">{{ '🎨' if ctype == 'webcomic' else '📖' }}</span>
+                  <a class="item-title" href="{{ it.url }}" target="_blank" rel="noopener">
+                    {% if it.title_ko %}{{ it.title_ko }}{% if it.title_en %} <span class="en">({{ it.title_en }})</span>{% endif %}
+                    {% else %}<span class="en">{{ it.title_en }}</span>{% endif %}
+                  </a>
+                </div>
+                <div class="tags">
+                  {% if it.genres %}
+                    {% for g in it.genres %}<span class="tag">{{ g }}</span>{% endfor %}
+                  {% else %}
+                    <span class="tag tag-empty">장르 —</span>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="item-poster" style="background-image: url('{{ it.thumbnail_url }}')"></div>
+            </div>
+          {% endfor %}
+          {% set total_new = platform_data.webcomic.new_releases|length + platform_data.webnovel.new_releases|length %}
+          {% if total_new > combined_new|length %}
+            <div class="more">+{{ total_new - combined_new|length }}개 펼치기</div>
+          {% endif %}
+        </div>
+
+        {# Top rankings — limit to top 5 each, show interleaved #}
+        <div class="section">
+          <div class="section-title"><span>🏆 TOP 10</span></div>
+          {% set combined_top = (platform_data.webcomic.top_rankings[:3] + platform_data.webnovel.top_rankings[:3])[:6] %}
+          {% for it in combined_top %}
+            {% set ctype = 'webcomic' if it in platform_data.webcomic.top_rankings else 'webnovel' %}
+            <div class="item" data-type-section="{{ ctype }}">
+              <div class="item-content">
+                <div class="item-row" data-type="{{ ctype }}">
+                  <span class="type-icon">{{ '🎨' if ctype == 'webcomic' else '📖' }}</span>
+                  <span class="rank">{{ it.rank }}</span>
+                  <a class="item-title" href="{{ it.url }}" target="_blank" rel="noopener">
+                    {% if it.title_ko %}{{ it.title_ko }}{% if it.title_en %} <span class="en">({{ it.title_en }})</span>{% endif %}
+                    {% else %}<span class="en">{{ it.title_en }}</span>{% endif %}
+                  </a>
+                  {% if it.prev_rank is none %}
+                    <span class="rank-change new">NEW</span>
+                  {% elif (it.prev_rank - it.rank) > 0 %}
+                    <span class="rank-change up">↑{{ it.prev_rank - it.rank }}</span>
+                  {% elif (it.prev_rank - it.rank) < 0 %}
+                    <span class="rank-change down">↓{{ it.rank - it.prev_rank }}</span>
+                  {% endif %}
+                </div>
+                <div class="tags">
+                  {% if it.genres %}
+                    {% for g in it.genres %}<span class="tag">{{ g }}</span>{% endfor %}
+                  {% else %}
+                    <span class="tag tag-empty">장르 —</span>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="item-poster" style="background-image: url('{{ it.thumbnail_url }}')"></div>
+            </div>
+          {% endfor %}
+        </div>
+
+        {# Promotions — show all, color by promo_type #}
+        <div class="section">
+          <div class="section-title">
+            <span>🎯 프로모션</span>
+            <span class="count">{{ platform_data.webcomic.promotions|length + platform_data.webnovel.promotions|length }}</span>
+          </div>
+          {% set combined_promo = platform_data.webcomic.promotions + platform_data.webnovel.promotions %}
+          {% for promo in combined_promo %}
+          <div class="promo-item" style="--accent: {{ promo_type_color(promo.promo_type) }}">
+            <div class="promo-type">{{ promo.promo_type }}</div>
+            <div class="promo-title">{{ promo.title }}</div>
+            <div class="promo-period">{{ format_period(promo.period_start, promo.period_end) }}</div>
+          </div>
+          {% else %}
+          <div class="memo-empty" style="font-size:11px;padding:8px 0;">프로모션 정보 없음</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="memo glass">
+    <div class="memo-head">
+      <div>
+        <div class="label-small">💭 {{ week }} 인사이트 메모</div>
+      </div>
+    </div>
+    <div class="memo-content memo-empty">
+      AI 인사이트 자동 생성은 Plan 4에서 활성화됩니다. 지금은 빈 슬롯이에요.
+    </div>
+  </div>
+
+</div>
+<script src="static/app.js"></script>
+</body>
+</html>
