@@ -21,9 +21,28 @@
 - `--no-verify`로 hook 우회 금지
 
 ## 다음 단계
-- ✅ Plan 2 완료: 빌더 + Liquid Glass 대시보드 (`uv run python -m builder --week 2026-W18 --data-dir data --out docs`로 빌드)
-- Plan 3 (다음): 나머지 4개 크롤러 (리디·태피툰·레진US·네이버시리즈) + GitHub Pages 배포
-- Plan 4: AI 인사이트 + GitHub Actions cron 자동화
+- ✅ Plan 2 완료: 빌더 + Liquid Glass 대시보드
+- ✅ Plan 3 완료: GitHub Pages 배포 (라이브 URL: https://jinkyeongchoi.github.io/webtoon-trend-dashboard/)
+- Plan 4 (다음): 첫 추가 크롤러 1개 (태피툰 또는 네이버시리즈, 시작 시 결정)
+- Plan 5·6·7: 나머지 크롤러 + AI 인사이트
+- Plan 8: GitHub Actions cron 자동화
+
+## 매주 운영 (Plan 8 cron 도입 전까지 수동)
+
+````bash
+/Users/watcha/.local/bin/uv run python -m crawlers --platform tapas --type webcomic --data-dir data
+/Users/watcha/.local/bin/uv run python -m crawlers --platform tapas --type webnovel --data-dir data
+/Users/watcha/.local/bin/uv run python -m builder --week <YYYY-Www> --data-dir data --out docs
+git add data/ docs/ && git commit -m "data: refresh <YYYY-Www>" && git push
+````
+
+push 1~3분 후 라이브 URL 갱신.
+
+## Plan 3 메모 (2026-05-03 완료)
+- GitHub repo: `jinkyeongchoi/webtoon-trend-dashboard` (public)
+- Pages 소스: `main` 브랜치 `/docs` 폴더 + `docs/.nojekyll` 안전장치
+- 첫 push는 macOS Terminal.app에서 수동 인증(PAT) 필요했음. 이후엔 macOS Keychain 캐시로 비대화 push 가능
+- `gh` CLI는 미설치 — Plan 3 자동화는 웹 UI + curl로 대체
 
 ## Plan 2 빌더 메모
 - Jinja2 템플릿: `builder/templates/dashboard.html`
