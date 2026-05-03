@@ -16,46 +16,70 @@ def fake_data_root(tmp_path: Path) -> Path:
             d = base / platform / ctype
             d.mkdir(parents=True)
             (d / "meta.json").write_text(
-                json.dumps({
-                    "week": week,
-                    "platform": platform,
-                    "content_type": ctype,
-                    "crawled_at": "2026-05-03T00:00:00Z",
-                    "success": True,
-                    "errors": [],
-                    "item_counts": {"new_releases": 1, "top_rankings": 1, "promotions": 0},
-                })
+                json.dumps(
+                    {
+                        "week": week,
+                        "platform": platform,
+                        "content_type": ctype,
+                        "crawled_at": "2026-05-03T00:00:00Z",
+                        "success": True,
+                        "errors": [],
+                        "item_counts": {"new_releases": 1, "top_rankings": 1, "promotions": 0},
+                    }
+                )
             )
             (d / "new_releases.json").write_text(
-                json.dumps({
-                    "week": week, "platform": platform, "content_type": ctype,
-                    "items": [{
-                        "title_ko": None, "title_en": "Sample",
-                        "author": None, "genres": [],
-                        "url": "https://example.com/x",
-                        "thumbnail_url": "https://example.com/thumb.jpg",
-                        "published_at": "2026-05-03T00:00:00Z",
-                    }],
-                })
+                json.dumps(
+                    {
+                        "week": week,
+                        "platform": platform,
+                        "content_type": ctype,
+                        "items": [
+                            {
+                                "title_ko": None,
+                                "title_en": "Sample",
+                                "author": None,
+                                "genres": [],
+                                "url": "https://example.com/x",
+                                "thumbnail_url": "https://example.com/thumb.jpg",
+                                "published_at": "2026-05-03T00:00:00Z",
+                            }
+                        ],
+                    }
+                )
             )
             (d / "top_rankings.json").write_text(
-                json.dumps({
-                    "week": week, "platform": platform, "content_type": ctype,
-                    "items": [{
-                        "rank": 1, "prev_rank": None,
-                        "title_ko": None, "title_en": "Top1",
-                        "author": None, "genres": [],
-                        "url": "https://example.com/t1",
-                        "thumbnail_url": "https://example.com/thumb.jpg",
-                        "view_count": None, "rating": None,
-                    }],
-                })
+                json.dumps(
+                    {
+                        "week": week,
+                        "platform": platform,
+                        "content_type": ctype,
+                        "items": [
+                            {
+                                "rank": 1,
+                                "prev_rank": None,
+                                "title_ko": None,
+                                "title_en": "Top1",
+                                "author": None,
+                                "genres": [],
+                                "url": "https://example.com/t1",
+                                "thumbnail_url": "https://example.com/thumb.jpg",
+                                "view_count": None,
+                                "rating": None,
+                            }
+                        ],
+                    }
+                )
             )
             (d / "promotions.json").write_text(
-                json.dumps({
-                    "week": week, "platform": platform, "content_type": ctype,
-                    "items": [],
-                })
+                json.dumps(
+                    {
+                        "week": week,
+                        "platform": platform,
+                        "content_type": ctype,
+                        "items": [],
+                    }
+                )
             )
     return tmp_path
 

@@ -21,9 +21,16 @@
 - `--no-verify`로 hook 우회 금지
 
 ## 다음 단계
-- Plan 2: 빌더 + 대시보드 템플릿 (Liquid Glass 디자인)
-- Plan 3: 나머지 4개 크롤러 + GitHub Pages
-- Plan 4: AI 인사이트 + GitHub Actions cron
+- ✅ Plan 2 완료: 빌더 + Liquid Glass 대시보드 (`uv run python -m builder --week 2026-W18 --data-dir data --out docs`로 빌드)
+- Plan 3 (다음): 나머지 4개 크롤러 (리디·태피툰·레진US·네이버시리즈) + GitHub Pages 배포
+- Plan 4: AI 인사이트 + GitHub Actions cron 자동화
+
+## Plan 2 빌더 메모
+- Jinja2 템플릿: `builder/templates/dashboard.html`
+- 빈 데이터 표기: `dash_if_empty`/`format_genres`가 `—`로 통일
+- 템플릿이 콘텐츠 타입별 데이터를 합쳐 표시 (webcomic[:3] + webnovel[:3] 등)
+- 미가용 플랫폼은 "준비 중" 메시지로 자동 처리
+- JS 토글: `seg-btn[data-type-filter]`이 `.grid` 클래스를 토글
 
 ## 타파스 크롤러 메모 (Plan 1에서 발견된 사항)
 - URL 패턴: `/menu/1/subtab/{4=NEW, 3=POPULAR}?category=COMIC|NOVEL` (`?browse=` 쿼리 무효)

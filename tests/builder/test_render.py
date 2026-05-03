@@ -9,27 +9,43 @@ def _minimal_week_data(week="2026-W18"):
             "tapas": {
                 "available": True,
                 "webcomic": {
-                    "meta": {"item_counts": {"new_releases": 1, "top_rankings": 1, "promotions": 0}},
-                    "new_releases": [{
-                        "title_ko": None, "title_en": "Sample Comic",
-                        "author": None, "genres": [],
-                        "url": "https://tapas.io/series/1",
-                        "thumbnail_url": "https://example.com/t.jpg",
-                        "published_at": "2026-05-03T00:00:00Z",
-                    }],
-                    "top_rankings": [{
-                        "rank": 1, "prev_rank": None,
-                        "title_ko": None, "title_en": "Top Comic",
-                        "author": None, "genres": [],
-                        "url": "https://tapas.io/series/2",
-                        "thumbnail_url": "https://example.com/t.jpg",
-                        "view_count": None, "rating": None,
-                    }],
+                    "meta": {
+                        "item_counts": {"new_releases": 1, "top_rankings": 1, "promotions": 0}
+                    },
+                    "new_releases": [
+                        {
+                            "title_ko": None,
+                            "title_en": "Sample Comic",
+                            "author": None,
+                            "genres": [],
+                            "url": "https://tapas.io/series/1",
+                            "thumbnail_url": "https://example.com/t.jpg",
+                            "published_at": "2026-05-03T00:00:00Z",
+                        }
+                    ],
+                    "top_rankings": [
+                        {
+                            "rank": 1,
+                            "prev_rank": None,
+                            "title_ko": None,
+                            "title_en": "Top Comic",
+                            "author": None,
+                            "genres": [],
+                            "url": "https://tapas.io/series/2",
+                            "thumbnail_url": "https://example.com/t.jpg",
+                            "view_count": None,
+                            "rating": None,
+                        }
+                    ],
                     "promotions": [],
                 },
                 "webnovel": {
-                    "meta": {"item_counts": {"new_releases": 0, "top_rankings": 0, "promotions": 0}},
-                    "new_releases": [], "top_rankings": [], "promotions": [],
+                    "meta": {
+                        "item_counts": {"new_releases": 0, "top_rankings": 0, "promotions": 0}
+                    },
+                    "new_releases": [],
+                    "top_rankings": [],
+                    "promotions": [],
                 },
             },
             "tappytoon": {"available": False},

@@ -8,7 +8,7 @@
 - [x] Pydantic 스키마
 - [x] 베이스 크롤러 인터페이스
 - [x] 타파스 크롤러 (신작 / TOP 10 / 프로모션) — 라이브 검증 완료
-- [ ] 정적 빌더 + 대시보드 (Plan 2)
+- [x] 정적 빌더 + 대시보드 (Plan 2)
 - [ ] 나머지 플랫폼 4곳 + Pages 배포 (Plan 3)
 - [ ] AI 인사이트 + GitHub Actions 자동화 (Plan 4)
 
@@ -21,6 +21,12 @@ uv sync && uv run playwright install chromium
 # 크롤러 실행
 uv run python -m crawlers --platform tapas --type webcomic --data-dir data
 uv run python -m crawlers --platform tapas --type webnovel --data-dir data
+
+# 대시보드 빌드
+uv run python -m builder --week 2026-W18 --data-dir data --out docs
+
+# 대시보드 보기 (macOS)
+open docs/index.html
 
 # 테스트
 uv run pytest -v
