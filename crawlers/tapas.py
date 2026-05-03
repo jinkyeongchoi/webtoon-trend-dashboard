@@ -2,19 +2,24 @@
 
 from __future__ import annotations
 
+import json
 import re
-from datetime import datetime
+from datetime import UTC, datetime
+from pathlib import Path
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
+from crawlers._base import BasePlatformCrawler
 from crawlers._types import (
+    ContentType,
     NewRelease,
     PromotionItem,
     PromotionScope,
     PromotionType,
     TopRankingItem,
 )
+from crawlers._utils import iso_week_label, previous_iso_week
 
 _BASE_URL = "https://tapas.io"
 
@@ -167,3 +172,67 @@ def parse_promotions(html: str) -> list[PromotionItem]:
             )
         )
     return items
+
+
+class TapasCrawler(BasePlatformCrawler):
+    platform = "tapas"
+
+    URLS = {
+        ContentType.WEBCOMIC: {
+            "new_releases": f"{_BASE_URL}/comics?browse=NEW",
+            "top_rankings": f"{_BASE_URL}/comics?browse=POPULAR",
+            "promotions": f"{_BASE_URL}/events",
+        },
+        ContentType.WEBNOVEL: {
+            "new_releases": f"{_BASE_URL}/novels?browse=NEW",
+            "top_rankings": f"{_BASE_URL}/novels?browse=POPULAR",
+            "promotions": f"{_BASE_URL}/events",
+        },
+    }
+
+    def __init__(
+        self,
+        context,  # noqa: ANN001 — playwright BrowserContext, typed in BasePlatformCrawler
+        content_type: ContentType,
+        *,
+        prev_data_root: Path | None = None,
+    ) -> None:
+        super().__init__(context, content_type)
+        self._prev_data_root = prev_data_root
+
+    async def _fetch_html(self, url: str) -> str:
+        page = await self.context.new_page()
+        try:
+            await page.goto(url, wait_until="networkidle", timeout=30_000)
+            return await page.content()
+        finally:
+            await page.close()
+
+    async def fetch_new_releases(self):
+        html = await self._fetch_html(self.URLS[self.content_type]["new_releases"])
+        return parse_new_releases(html)
+
+    async def fetch_top_rankings(self):
+        html = await self._fetch_html(self.URLS[self.content_type]["top_rankings"])
+        prev_rankings = self._load_prev_rankings()
+        return parse_top_rankings(html, prev_rankings=prev_rankings)
+
+    async def fetch_promotions(self):
+        html = await self._fetch_html(self.URLS[self.content_type]["promotions"])
+        return parse_promotions(html)
+
+    def _load_prev_rankings(self) -> list[dict] | None:
+        if not self._prev_data_root:
+            return None
+        this_week = iso_week_label(datetime.now(UTC).date())
+        prev_week = previous_iso_week(this_week)
+        path = (
+            self._prev_data_root
+            / prev_week
+            / self.platform
+            / self.content_type.value
+            / "top_rankings.json"
+        )
+        if not path.exists():
+            return None
+        return json.loads(path.read_text(encoding="utf-8"))["items"]
