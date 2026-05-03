@@ -1,0 +1,13 @@
+{
+  "week": "2026-W18",
+  "platform": "tapas",
+  "content_type": "webcomic",
+  "crawled_at": "2026-05-03T04:23:32.628035Z",
+  "success": true,
+  "errors": [],
+  "item_counts": {
+    "new_releases": 34,
+    "top_rankings": 124,
+    "promotions": 7
+  }
+}

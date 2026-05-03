@@ -1,0 +1,91 @@
+{
+  "week": "2026-W18",
+  "platform": "tapas",
+  "content_type": "webcomic",
+  "items": [
+    {
+      "title": "05/02–05/04",
+      "description": null,
+      "period_start": "2026-05-02T00:00:00Z",
+      "period_end": "2026-05-04T00:00:00Z",
+      "url": "https://tapas.io/events",
+      "banner_url": "https://story-a.tapas.io/prod/story/2026-04-27/2x/7c5e3137-b218-4919-81a8-2b52d3a2d569.png",
+      "scope": "all",
+      "promo_type": "other",
+      "included_works_count": 0,
+      "included_works_sample": []
+    },
+    {
+      "title": "05/02–05/04",
+      "description": null,
+      "period_start": "2026-05-02T00:00:00Z",
+      "period_end": "2026-05-04T00:00:00Z",
+      "url": "https://tapas.io/events",
+      "banner_url": "https://story-a.tapas.io/prod/story/2026-04-24/2x/664a41e4-54ed-4585-b7b7-6f44f4f007d3.png",
+      "scope": "all",
+      "promo_type": "other",
+      "included_works_count": 0,
+      "included_works_sample": []
+    },
+    {
+      "title": "05/01–05/02",
+      "description": null,
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-05-02T00:00:00Z",
+      "url": "https://tapas.io/events",
+      "banner_url": "https://story-a.tapas.io/prod/story/2026-04-23/2x/d4b528e5-e283-45a4-9c82-8481a0a4d3fb.png",
+      "scope": "all",
+      "promo_type": "other",
+      "included_works_count": 0,
+      "included_works_sample": []
+    },
+    {
+      "title": "05/01–05/02",
+      "description": null,
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-05-02T00:00:00Z",
+      "url": "https://tapas.io/events",
+      "banner_url": "https://story-a.tapas.io/prod/story/2026-04-23/2x/def1153a-6958-443b-8d4e-7d5f51b241ed.png",
+      "scope": "all",
+      "promo_type": "other",
+      "included_works_count": 0,
+      "included_works_sample": []
+    },
+    {
+      "title": "05/01–05/05",
+      "description": null,
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-05-05T00:00:00Z",
+      "url": "https://tapas.io/events",
+      "banner_url": "https://story-a.tapas.io/prod/story/2026-04-27/2x/f1bf3609-5961-4c02-9de4-8738d260aee3.png",
+      "scope": "all",
+      "promo_type": "other",
+      "included_works_count": 0,
+      "included_works_sample": []
+    },
+    {
+      "title": "05/01–05/03",
+      "description": null,
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-05-03T00:00:00Z",
+      "url": "https://tapas.io/events",
+      "banner_url": "https://story-a.tapas.io/prod/story/2026-04-23/2x/9f37b4a5-33e0-489d-9d17-556aeea94f81.png",
+      "scope": "all",
+      "promo_type": "other",
+      "included_works_count": 0,
+      "included_works_sample": []
+    },
+    {
+      "title": "05/01–05/04",
+      "description": null,
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-05-04T00:00:00Z",
+      "url": "https://tapas.io/events",
+      "banner_url": "https://story-a.tapas.io/prod/story/2026-04-21/2x/40e496cd-5948-44fb-9ff0-f9ede98ef6cf.png",
+      "scope": "all",
+      "promo_type": "other",
+      "included_works_count": 0,
+      "included_works_sample": []
+    }
+  ]
+}
