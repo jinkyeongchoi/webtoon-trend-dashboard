@@ -1,0 +1,10 @@
+{
+  "week": "2026-W17",
+  "platform": "tapas",
+  "content_type": "webcomic",
+  "items": [
+    {"rank": 1, "url": "https://tapas.io/series/echo-lane"},
+    {"rank": 2, "url": "https://tapas.io/series/bloom-of-time"},
+    {"rank": 3, "url": "https://tapas.io/series/lily-fade"}
+  ]
+}
