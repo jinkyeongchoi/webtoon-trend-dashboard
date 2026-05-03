@@ -9,9 +9,8 @@ __pycache__/
 venv/
 .python-version
 
-# uv
+# uv (lockfile은 앱 저장소에선 커밋함)
 .uv/
-uv.lock
 
 # Playwright
 playwright-report/
