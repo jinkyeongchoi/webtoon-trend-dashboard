@@ -7,7 +7,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from crawlers._types import NewRelease
+from crawlers._types import NewRelease, TopRankingItem
 
 _BASE_URL = "https://tapas.io"
 
@@ -42,9 +42,6 @@ def parse_new_releases(html: str) -> list[NewRelease]:
             )
         )
     return items
-
-
-from crawlers._types import TopRankingItem
 
 
 def parse_top_rankings(
