@@ -13,6 +13,9 @@ from crawlers._types import (
     TopRankingItem,
 )
 
+_VALID_URL = "https://example.com/series/x"
+_VALID_THUMB = "https://example.com/thumb.jpg"
+
 
 def test_new_release_minimal():
     item = NewRelease(
@@ -21,7 +24,7 @@ def test_new_release_minimal():
         author=None,
         genres=["romance"],
         url="https://tapas.io/series/bloom",
-        thumbnail_url="https://...",
+        thumbnail_url=_VALID_THUMB,
         published_at=datetime(2026, 4, 29, tzinfo=timezone.utc),
     )
     assert item.title_en == "Bloom of Time"
@@ -35,8 +38,8 @@ def test_new_release_requires_at_least_one_title():
             title_en=None,
             author=None,
             genres=[],
-            url="https://...",
-            thumbnail_url="https://...",
+            url=_VALID_URL,
+            thumbnail_url=_VALID_THUMB,
             published_at=datetime.now(timezone.utc),
         )
 
@@ -49,8 +52,8 @@ def test_top_ranking_item_with_prev_rank():
         title_en="Bloom",
         author=None,
         genres=[],
-        url="https://...",
-        thumbnail_url="https://...",
+        url=_VALID_URL,
+        thumbnail_url=_VALID_THUMB,
     )
     assert item.rank_change == 3  # prev_rank - rank
 
@@ -63,8 +66,8 @@ def test_top_ranking_item_new_entry():
         title_en="New Series",
         author=None,
         genres=[],
-        url="https://...",
-        thumbnail_url="https://...",
+        url=_VALID_URL,
+        thumbnail_url=_VALID_THUMB,
     )
     assert item.is_new is True
 

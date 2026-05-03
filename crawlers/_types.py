@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from enum import Enum
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
 
 class ContentType(str, Enum):
@@ -28,7 +28,12 @@ class PromotionScope(str, Enum):
     ALL = "all"
 
 
+_STRICT = ConfigDict(extra="forbid")
+
+
 class _TitleMixin(BaseModel):
+    model_config = _STRICT
+
     title_ko: str | None
     title_en: str | None
 
@@ -42,8 +47,8 @@ class _TitleMixin(BaseModel):
 class NewRelease(_TitleMixin):
     author: str | None
     genres: list[str] = Field(default_factory=list)
-    url: str
-    thumbnail_url: str
+    url: HttpUrl
+    thumbnail_url: HttpUrl
     published_at: datetime
 
 
@@ -52,8 +57,8 @@ class TopRankingItem(_TitleMixin):
     prev_rank: int | None = None
     author: str | None
     genres: list[str] = Field(default_factory=list)
-    url: str
-    thumbnail_url: str
+    url: HttpUrl
+    thumbnail_url: HttpUrl
     view_count: int | None = None
     rating: float | None = None
 
@@ -70,12 +75,14 @@ class TopRankingItem(_TitleMixin):
 
 
 class PromotionItem(BaseModel):
+    model_config = _STRICT
+
     title: str
     description: str | None = None
     period_start: datetime | None = None
     period_end: datetime | None = None
-    url: str
-    banner_url: str | None = None
+    url: HttpUrl
+    banner_url: HttpUrl | None = None
     scope: PromotionScope = PromotionScope.ALL
     promo_type: PromotionType = PromotionType.OTHER
     included_works_count: int = 0
@@ -83,16 +90,22 @@ class PromotionItem(BaseModel):
 
 
 class MetaInfo(BaseModel):
+    model_config = _STRICT
+
     week: str  # ISO week, e.g., "2026-W18"
     platform: str  # e.g., "tapas"
     content_type: ContentType
     crawled_at: datetime
     success: bool = True
     errors: list[str] = Field(default_factory=list)
+    # TODO(future): replace dict[str, int] with typed ItemCounts model and
+    # validate that counts match the corresponding list lengths in CrawlResult.
     item_counts: dict[str, int]
 
 
 class CrawlResult(BaseModel):
+    model_config = _STRICT
+
     meta: MetaInfo
     new_releases: list[NewRelease]
     top_rankings: list[TopRankingItem]
