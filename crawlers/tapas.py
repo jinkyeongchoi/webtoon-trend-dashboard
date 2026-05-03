@@ -2,12 +2,19 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from crawlers._types import NewRelease, TopRankingItem
+from crawlers._types import (
+    NewRelease,
+    PromotionItem,
+    PromotionScope,
+    PromotionType,
+    TopRankingItem,
+)
 
 _BASE_URL = "https://tapas.io"
 
@@ -75,6 +82,88 @@ def parse_top_rankings(
                 thumbnail_url=thumb_el["src"],
                 view_count=None,
                 rating=rating,
+            )
+        )
+    return items
+
+
+_PROMO_KEYWORDS = {
+    PromotionType.CASHBACK: ["cashback", "캐시백", "포인트 적립"],
+    PromotionType.DISCOUNT: ["discount", "% off", "할인"],
+    PromotionType.FREE: ["free", "무료", "1화 무료", "first chapter"],
+    PromotionType.CURATED: ["featured", "curated", "기획전", "특집", "collection"],
+    PromotionType.SUBSCRIPTION: ["membership", "subscription", "premium", "멤버십"],
+}
+
+
+def classify_promo_type(title: str, description: str) -> PromotionType:
+    text = f"{title} {description}".lower()
+    for ptype, keywords in _PROMO_KEYWORDS.items():
+        if any(k.lower() in text for k in keywords):
+            return ptype
+    return PromotionType.OTHER
+
+
+_SCOPE_MAP = {
+    "comic": PromotionScope.COMIC,
+    "comics": PromotionScope.COMIC,
+    "novel": PromotionScope.NOVEL,
+    "novels": PromotionScope.NOVEL,
+    "all": PromotionScope.ALL,
+    "전체": PromotionScope.ALL,
+    "코믹": PromotionScope.COMIC,
+    "소설": PromotionScope.NOVEL,
+}
+
+
+def _parse_period(text: str) -> tuple[datetime | None, datetime | None]:
+    m = re.search(r"(\d{4}-\d{2}-\d{2})\s*[~\-–]\s*(\d{4}-\d{2}-\d{2})", text)
+    if not m:
+        return None, None
+    return datetime.fromisoformat(m.group(1)), datetime.fromisoformat(m.group(2))
+
+
+_COUNT_RE = re.compile(r"(\d+)\s*(series|works|개|작품)", re.IGNORECASE)
+
+
+def parse_promotions(html: str) -> list[PromotionItem]:
+    soup = BeautifulSoup(html, "lxml")
+    items: list[PromotionItem] = []
+    for card in soup.select(".promo-list .promo-card"):
+        link_el = card.select_one("a.promo-link")
+        title_el = card.select_one(".promo-title")
+        if not (link_el and title_el and link_el.get("href")):
+            continue
+        desc_el = card.select_one(".promo-desc")
+        period_el = card.select_one(".promo-period")
+        banner_el = card.select_one("img.promo-banner")
+        scope_el = card.select_one(".promo-scope")
+        count_el = card.select_one(".promo-count")
+
+        title = title_el.get_text(strip=True)
+        description = desc_el.get_text(strip=True) if desc_el else None
+        period_start, period_end = (
+            _parse_period(period_el.get_text(" ", strip=True)) if period_el else (None, None)
+        )
+        scope_raw = scope_el.get_text(strip=True).lower() if scope_el else "all"
+        scope = _SCOPE_MAP.get(scope_raw, PromotionScope.ALL)
+        count = 0
+        if count_el:
+            cm = _COUNT_RE.search(count_el.get_text(strip=True))
+            if cm:
+                count = int(cm.group(1))
+
+        items.append(
+            PromotionItem(
+                title=title,
+                description=description,
+                period_start=period_start,
+                period_end=period_end,
+                url=urljoin(_BASE_URL, link_el["href"]),
+                banner_url=banner_el["src"] if banner_el else None,
+                scope=scope,
+                promo_type=classify_promo_type(title, description or ""),
+                included_works_count=count,
             )
         )
     return items

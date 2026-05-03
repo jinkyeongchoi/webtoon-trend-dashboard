@@ -59,3 +59,44 @@ def test_parse_top_rankings_computes_prev_rank_from_url_match():
     assert items[2].rank_change == -2
     # Crimson: not in prev_rankings -> NEW
     assert items[1].is_new is True
+
+
+from crawlers._types import PromotionScope, PromotionType
+from crawlers.tapas import classify_promo_type, parse_promotions
+
+
+def test_classify_promo_type_keywords():
+    assert classify_promo_type("$5 Cashback Campaign", "") == PromotionType.CASHBACK
+    assert classify_promo_type("Spring 50% Discount", "") == PromotionType.DISCOUNT
+    assert classify_promo_type("First 3 chapters Free", "") == PromotionType.FREE
+    assert classify_promo_type("BL Curated Featured", "") == PromotionType.CURATED
+    assert classify_promo_type("Premium Membership", "") == PromotionType.SUBSCRIPTION
+    assert classify_promo_type("Random text", "") == PromotionType.OTHER
+
+
+def test_classify_promo_type_korean_keywords():
+    assert classify_promo_type("이번 주 무료", "") == PromotionType.FREE
+    assert classify_promo_type("신작 50% 할인", "") == PromotionType.DISCOUNT
+    assert classify_promo_type("회귀물 특집", "") == PromotionType.CURATED
+
+
+def test_parse_promotions_extracts_two_cards():
+    items = parse_promotions(_fixture("promotions.html"))
+    assert len(items) == 2
+
+
+def test_parse_promotions_first_is_cashback_all_scope():
+    items = parse_promotions(_fixture("promotions.html"))
+    cb = items[0]
+    assert cb.title == "$5 Cashback Campaign"
+    assert cb.promo_type == PromotionType.CASHBACK
+    assert cb.scope == PromotionScope.ALL
+    assert str(cb.url) == "https://tapas.io/event/may-cashback"
+
+
+def test_parse_promotions_second_is_free_comics_scope():
+    items = parse_promotions(_fixture("promotions.html"))
+    f = items[1]
+    assert f.promo_type == PromotionType.FREE
+    assert f.scope == PromotionScope.COMIC
+    assert f.included_works_count == 8
