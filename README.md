@@ -2,15 +2,38 @@
 
 5개 플랫폼(리디·타파스·태피툰·레진US·네이버시리즈)의 주간 트렌드를 자동으로 수집해 한 화면에서 비교하는 개인용 대시보드.
 
-## 현재 상태 (Plan 1 완료)
+## 라이브 URL
 
-- [x] 프로젝트 골격 (uv, ruff, pytest)
-- [x] Pydantic 스키마
-- [x] 베이스 크롤러 인터페이스
-- [x] 타파스 크롤러 (신작 / TOP 10 / 프로모션) — 라이브 검증 완료
-- [x] 정적 빌더 + 대시보드 (Plan 2)
-- [ ] 나머지 플랫폼 4곳 + Pages 배포 (Plan 3)
-- [ ] AI 인사이트 + GitHub Actions 자동화 (Plan 4)
+https://jinkyeongchoi.github.io/webtoon-trend-dashboard/
+
+> 검색엔진 차단(`robots.txt` + `<meta name="robots">`) 적용. URL을 직접 아는 사람만 접근 가능. 첫 배포 직후 1~3분간 404가 보일 수 있음 — 그때는 5~10분 기다려주세요.
+
+## 매주 갱신 절차 (수동 — Plan 8 cron 도입 전까지)
+
+````bash
+# 1. 크롤링 (현재는 타파스만)
+/Users/watcha/.local/bin/uv run python -m crawlers --platform tapas --type webcomic --data-dir data
+/Users/watcha/.local/bin/uv run python -m crawlers --platform tapas --type webnovel --data-dir data
+
+# 2. 대시보드 빌드 (주차는 ISO week 형식)
+/Users/watcha/.local/bin/uv run python -m builder --week 2026-W18 --data-dir data --out docs
+
+# 3. 커밋 + push
+git add data/ docs/
+git commit -m "data: refresh 2026-W18"
+git push
+````
+
+push 후 1~3분이면 라이브 URL이 갱신됩니다. 캐시가 남아있으면 강제 새로고침(Cmd+Shift+R).
+
+## 현재 상태
+
+- [x] Plan 1: 프로젝트 골격 + 타파스 크롤러
+- [x] Plan 2: 정적 빌더 + Liquid Glass 대시보드
+- [x] Plan 3: GitHub Pages 배포
+- [ ] Plan 4: 첫 추가 크롤러 (태피툰 또는 네이버시리즈)
+- [ ] Plan 5·6·7: 나머지 크롤러 + AI 인사이트
+- [ ] Plan 8: GitHub Actions cron 자동화
 
 ## 사용법
 
