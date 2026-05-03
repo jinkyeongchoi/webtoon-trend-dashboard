@@ -59,8 +59,10 @@ async def playwright_session(
             viewport={"width": 1280, "height": 900},
             locale="en-US",
         )
-        # Track last goto time per context for rate limiting.
-        last_goto_at: dict[int, float] = {}
+        # Single shared timestamp for the whole context; lock makes
+        # read-sleep-write atomic so concurrent goto calls don't race.
+        last_goto_at = 0.0
+        goto_lock = asyncio.Lock()
         loop = asyncio.get_running_loop()
 
         original_new_page = context.new_page
@@ -70,13 +72,12 @@ async def playwright_session(
             original_goto = page.goto
 
             async def throttled_goto(url: str, **kw):  # type: ignore[no-untyped-def]
-                key = id(context)
-                now = loop.time()
-                last = last_goto_at.get(key, 0.0)
-                wait = throttle_seconds - (now - last)
-                if wait > 0:
-                    await asyncio.sleep(wait)
-                last_goto_at[key] = loop.time()
+                nonlocal last_goto_at
+                async with goto_lock:
+                    wait = throttle_seconds - (loop.time() - last_goto_at)
+                    if wait > 0:
+                        await asyncio.sleep(wait)
+                    last_goto_at = loop.time()
                 return await original_goto(url, **kw)
 
             page.goto = throttled_goto  # type: ignore[assignment]
